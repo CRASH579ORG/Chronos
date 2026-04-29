@@ -14,31 +14,7 @@ import AwsGraphsContainer from '../AwsGraphsContainer/AwsGraphsContainer';
 import './styles.scss';
 
 const MainContainer = React.memo(props => {
-  const { mode, applications } = useContext(DashboardContext);
-  const currentModeCSS = mode === 'light' ? lightAndDark.lightModeMain : lightAndDark.darkModeMain;
-
-  return (
-    <>
-      <div className="main-container" style={currentModeCSS}>
-        <div className="main-routes">
-          <Routes>
-            <Route path="/" element={<Occupied />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<SignUp />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/settings" element={<Settings />} />
-            <Route path="/applications/:app/:service" element={<GraphsContainer />} />
-            <Route path="/aws/:app" element={<AwsGraphsContainer />} />
-            <Route
-              path="*"
-              element={<h1 style={{ color: 'red', fontSize: '200px' }}>Not Found</h1>}
-            />
-          </Routes>
-        </div>
-      </div>
-    </>
-  );
+    throw new Error("STUB");
 });
 
 export default MainContainer;

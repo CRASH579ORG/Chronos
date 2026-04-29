@@ -20,48 +20,7 @@ interface Props {
   children: any;
 }
 const CommsContextProvider: React.FC<Props> = React.memo((props) => {
-  const children = props.children;
-  const [commsData, setCommsData] = useState([]);
-  const [currentApp, setCurrentApp] = useState('');
-
-  function tryParseJSON(jsonString: any) {
-    try {
-      const o = JSON.parse(jsonString);
-      if (o && typeof o === 'object') {
-        return o;
-      }
-    } catch (e) {
-      console.log({ error: e });
-    }
-    return false;
-  }
-
-
-  /**
-   * @function fetchCommsData - uses useCallback Hook returns a memoized callback function.
-   * One reason to use useCallback is to prevent a component from re-rendering unless its props have changed.
-   * fetches the data
-   */
-  const fetchCommsData = useCallback((app: string, live: boolean) => {
-
-    if (app !== currentApp || live) {
-      ipcRenderer.removeAllListeners('commsResponse');
-      setCurrentApp(app);
-      ipcRenderer.send('commsRequest');
-      ipcRenderer.on('commsResponse', (event: Electron.Event, data: any) => {
-        let result: any;
-        //Here we are grabbing all the data from our communications database 
-        if (tryParseJSON(data)) result = JSON.parse(data);
-        setCommsData(result);
-      });
-    }
-  }, []);
-
-  return (
-    <CommsContext.Provider value={{ commsData, setCommsData, fetchCommsData }}>
-      {children}
-    </CommsContext.Provider>
-  );
+    throw new Error("STUB");
 });
 
 export default CommsContextProvider;

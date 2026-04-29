@@ -9,38 +9,8 @@ import { DashboardContext } from '../../context/DashboardContext';
 
 const EnvModal: React.FC<TModalSetter> = React.memo(
   ({ setModal}) => {
-    const { mode } = useContext(DashboardContext);
-    const currentStyle = mode === 'light' ? lightAndDark.lightModeData : lightAndDark.darkModeData;
-  
-    return (
-      <div className="add-container" style={currentStyle}>
-
-        <div className="card" id="card-env" >
-          <Button
-            className="env-button"
-            onClick={() => setModal({isOpen:true,type:'awsModal'})}
-            
-          >
-            <Typography>
-              <CloudQueue fontSize="large" />
-            </Typography>
-            <Typography>&emsp;Cloud-Based</Typography>
-          </Button>
-
-          
-          <Button
-            className="env-button2"
-            onClick={() => setModal({isOpen:true,type:'addModal'})}
-          >
-            <Typography>
-              <Computer fontSize="large" />
-            </Typography>
-            <Typography>&emsp;Local Hosted</Typography>
-          </Button>
-        </div>
-      </div>
-    );
-  }
+        throw new Error("STUB");
+    }
 );
 
 export default EnvModal;

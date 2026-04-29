@@ -10,19 +10,7 @@ const contributors = [
 ];
 
 const PastContributors: React.FC = () => {
-  const currentMode = useStylingContext();
-
-  return (
-    <div>
-      <h3 style={currentMode} className="title">
-        Past Contributors
-      </h3>
-      <p style={currentMode} className="text">
-        {contributors.join(', ')}
-      </p>
-      <br />
-    </div>
-  );
+    throw new Error("STUB");
 };
 
 export default PastContributors;

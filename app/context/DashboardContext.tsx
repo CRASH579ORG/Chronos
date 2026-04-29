@@ -41,73 +41,7 @@ export const DashboardContext = createContext<any>(null);
  */
 
 const DashboardContextProvider = React.memo((props: any) => {
-  const children = props.children;
-
-  // Initial user will always be the guest
-
-  const [user, setUser] = useState<string>('guest');
-  const [applications, setApplications] = useState<string[][]>([]);
-  const [mode, setMode] = useState<string>('light');
-
-  const getApplications = useCallback(() => {
-    const result = ipcRenderer.sendSync('getApps');
-    setApplications(result);
-  }, []);
-
-  const addApp = useCallback((fields: any) => {
-    
-    for(let field of Object.keys(fields)) {
-      const { typeOfService, database, URI, name, description } = fields[field];
-      const result = ipcRenderer.sendSync(
-        'addApp',
-        JSON.stringify([name, database, URI, description, typeOfService])
-      );
-      setApplications(result);
-    }
-    
-    
-  }, []);
-
-  const addAwsApp = useCallback((awsFields: AwsFields) => {
-    const { typeOfService, instance, region, accessKey, secretAccessKey, name, description, awsUrl } = awsFields;
-  // call to ipcRenderer returns an array consisting of name, 'AWS', region, 'AWS/(instance)', instance
-    const result = ipcRenderer.sendSync(
-      'addAwsApp', //"addApp"
-      JSON.stringify([name, 'AWS', region, description, typeOfService, instance, accessKey, secretAccessKey, awsUrl])
-    );
-    setApplications(result);
-    // console.log('the current application that was added is : ', result)
-  }, []);
-
-  const deleteApp = useCallback((index: number,action:string) => {
-    const result = ipcRenderer.sendSync('deleteApp', index,action);
-    setApplications(result);
-  }, []);
-
-  const changeMode = useCallback((currMode: string) => {
-    const result = ipcRenderer.sendSync('changeMode', currMode);
-    setMode(result);
-  }, []);
-
-  return (
-    <DashboardContext.Provider
-      value={{
-        user,
-        setUser,
-        applications,
-        setApplications,
-        getApplications,
-        addApp,
-        addAwsApp,
-        deleteApp,
-        mode,
-        setMode,
-        changeMode
-      }}
-    >
-      {children}
-    </DashboardContext.Provider>
-  );
+    throw new Error("STUB");
 });
 
 export default DashboardContextProvider;

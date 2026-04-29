@@ -5,10 +5,7 @@ import { DashboardContext } from '../context/DashboardContext';
 import { TModalSetter } from '../components/Occupied/types/Occupied';
 
 const ProfileContainer: React.FC<TModalSetter> = React.memo(({ setModal }) => {
-  const { landingPage } = useContext(DashboardContext);
-
-  if (landingPage === 'dashBoard') return <SetAuth  setModal={setModal} />;
-  return <UserModal setModal={setModal} />;
+    throw new Error("STUB");
 });
 
 export default ProfileContainer;

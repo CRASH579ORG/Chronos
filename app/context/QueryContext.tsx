@@ -13,13 +13,7 @@ interface Props {
 }
 
 const QueryContextProvider: React.FC<Props> = React.memo(({ children }) => {
-  const [selectedMetrics, setSelectedMetrics] = useState([]);
-
-  return (
-    <QueryContext.Provider value={{ selectedMetrics, setSelectedMetrics}}>
-      {children}
-    </QueryContext.Provider>
-  );
+    throw new Error("STUB");
 });
 
 export default QueryContextProvider;

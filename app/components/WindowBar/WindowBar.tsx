@@ -7,13 +7,7 @@ import './styles.scss';
 // const { ipcRenderer } = window.require('electron');
 
 const WindowBar = () => {
-  return (
-    <div id="titleBar">
-      {/* <Minimize className="button" id="min-btn" onClick={() => ipcRenderer.send('min')} />
-      <Maximize className="button" id="max-btn" onClick={() => ipcRenderer.send('max')} />
-      <Close className="button" id="close-btn" onClick={() => ipcRenderer.send('close')} /> */}
-    </div>
-  );
+    throw new Error("STUB");
 }
 
 export default WindowBar;

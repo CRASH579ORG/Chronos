@@ -23,50 +23,7 @@ type InputElement = React.ChangeEvent<HTMLSelectElement | HTMLInputElement | HTM
 type FormElement = React.FormEvent<HTMLFormElement>;
 
 const AddModal: React.FC<TModalSetter> = React.memo(({ setModal }) => {
-  const { addApp }: IDashboard = useContext(DashboardContext);
-
-  const [fields, setFields] = useState<any>({
-    typeOfService: 'Docker',
-    database: 'SQL',
-    URI: '',
-    name: '',
-    description: '',
-  });
-
-  // Submit form data and save to database
-  const handleSubmit = (event: FormElement) => {
-    event.preventDefault();
-    // const newApp = [name, database, URI, description, typeOfService];
-    // setApplications(prev => [...prev, ...newApp])
-    addApp({fields});
-    setModal({isOpen:false,type:''})
-  };
-
-  // Handle form changes
-  const handleChange = (event: InputElement) => {
-    const { name, value } = event.target;
-    setFields({
-      ...fields,
-      [name]: value,
-    });
-  };
-
-  const { typeOfService, database, URI, name, description } = fields;
-
-  return (
-    <div className="add-container">
-      <div className="add-header">
-        <h2>Add an Application</h2>
-        <p>Enter the database information used to track the service</p>
-      </div>
-      <form onSubmit={handleSubmit}>
-        <p>Required*</p>
-        <ServiceDBType typeOfService={typeOfService} handleChange={handleChange} database={database}/>
-        <ServicesDescription URI={URI} name={name} description={description} handleChange={handleChange}/>
-        <button>Submit</button>
-      </form>
-    </div>
-  );
+    throw new Error("STUB");
 });
 
 export default AddModal;
